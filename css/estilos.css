@@ -283,6 +283,7 @@ h2::after {
   gap: 20px;
 }
 .tarjeta {
+  overflow-wrap: anywhere;
   background: #fff;
   padding: 36px;
   border-top: 4px solid var(--grafito);
@@ -429,6 +430,131 @@ footer {
   stroke-linejoin: round;
 }
 
+/* Botón hamburguesa, solo en pantallas chicas */
+.hamburguesa {
+  display: none;
+}
+
+/* Menú para celular: baja como un ascensor y abre las puertas */
+@media (max-width: 860px) {
+  .menu-js header .wrap {
+    flex-wrap: nowrap;
+  }
+  .menu-js .hamburguesa {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 1px solid #ffffff55;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .hamburguesa span {
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    transition: 0.3s;
+  }
+  .hamburguesa[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .hamburguesa[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburguesa[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* La cabina (cerrada: sube y se esconde) */
+  .menu-js nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    max-height: calc(100vh - 80px);
+    overflow: hidden auto;
+    background: var(--grafito);
+    border-bottom: 4px solid #dc0004;
+    font-size: 17px;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.4s 0.3s ease-in,
+      visibility 0s 0.7s;
+  }
+  .menu-js nav.abierto {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path 0.45s ease-out;
+  }
+
+  /* Los pisos */
+  .menu-js nav a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 20px;
+    border-top: 1px solid #ffffff1a;
+  }
+  .menu-js nav a::before {
+    content: attr(data-piso);
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--acero);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .menu-js nav a:hover,
+  .menu-js nav a[aria-current] {
+    color: #fff;
+    text-decoration: none;
+  }
+  .menu-js nav a:active::before,
+  .menu-js nav a[aria-current]::before {
+    border-color: #dc0004;
+    background: #dc0004;
+  }
+
+  /* Las dos puertas de la cabina */
+  .menu-js nav::before,
+  .menu-js nav::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    pointer-events: none;
+    background: linear-gradient(100deg, #4a4f56, #9aa0a7 45%, #62686f 75%, #41464c);
+    border: 1px solid #15171a;
+    transition: transform 0.3s;
+  }
+  .menu-js nav::before {
+    left: 0;
+  }
+  .menu-js nav::after {
+    right: 0;
+  }
+  .menu-js nav.abierto::before {
+    transform: translateX(-101%);
+    transition: transform 0.45s 0.45s;
+  }
+  .menu-js nav.abierto::after {
+    transform: translateX(101%);
+    transition: transform 0.45s 0.45s;
+  }
+}
+
 /* Sin animaciones si el usuario las desactivó */
 @media (prefers-reduced-motion: reduce) {
   #intro {
@@ -448,5 +574,15 @@ footer {
   }
   html {
     scroll-behavior: auto;
+  }
+  .menu-js nav,
+  .menu-js nav::before,
+  .menu-js nav::after,
+  .hamburguesa span {
+    transition: none !important;
+  }
+  .menu-js nav::before,
+  .menu-js nav::after {
+    display: none;
   }
 }

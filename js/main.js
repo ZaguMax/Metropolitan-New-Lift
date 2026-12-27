@@ -18,3 +18,31 @@ if ("IntersectionObserver" in window) {
     observador.observe(elemento);
   });
 }
+
+// Menú hamburguesa para celular
+var boton = document.querySelector(".hamburguesa");
+var menu = document.getElementById("menu");
+document.documentElement.classList.add("menu-js");
+
+function abrirMenu(abrir) {
+  menu.classList.toggle("abierto", abrir);
+  boton.setAttribute("aria-expanded", abrir);
+  boton.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+}
+
+boton.addEventListener("click", function () {
+  abrirMenu(!menu.classList.contains("abierto"));
+});
+
+// Se cierra al elegir un piso, al tocar afuera o con la tecla Escape
+document.addEventListener("click", function (evento) {
+  if (!boton.contains(evento.target)) {
+    abrirMenu(false);
+  }
+});
+
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape") {
+    abrirMenu(false);
+  }
+});
