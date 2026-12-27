@@ -46,22 +46,3 @@ document.addEventListener("keydown", function (evento) {
     abrirMenu(false);
   }
 });
-
-// "Tin" del ascensor cuando se abren las puertas del inicio
-var puertas = document.getElementById("intro");
-
-if (puertas && getComputedStyle(puertas).display !== "none") {
-  var tin = new Audio("sonido/tin.mp3");
-
-  // Casi todos los navegadores bloquean el sonido hasta que el usuario toca algo
-  function sonarAlTocar() {
-    document.removeEventListener("click", sonarAlTocar, true);
-    document.removeEventListener("keydown", sonarAlTocar, true);
-    tin.play();
-  }
-
-  tin.play().catch(function () {
-    document.addEventListener("click", sonarAlTocar, true);
-    document.addEventListener("keydown", sonarAlTocar, true);
-  });
-}
