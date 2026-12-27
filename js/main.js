@@ -34,7 +34,7 @@ boton.addEventListener("click", function () {
   abrirMenu(!menu.classList.contains("abierto"));
 });
 
-// Se cierra al elegir un piso, al tocar afuera o con la tecla Escape
+// Se cierra al elegir una opción, al tocar afuera o con la tecla Escape
 document.addEventListener("click", function (evento) {
   if (!boton.contains(evento.target)) {
     abrirMenu(false);
