@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metropolitan New Lift S.A.</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="description" content="Conservación, reparación, modernización y habilitación de ascensores y montacargas en CABA.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +37,8 @@ a{color:inherit;text-decoration:none}
 
 header{position:fixed;top:0;left:0;right:0;z-index:20;background:#121416ee;color:var(--blanco);border-bottom:1px solid #ffffff1a}
 header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 0}
-.marca{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+.marca{display:block}
+.marca img{display:block;width:clamp(220px,28vw,300px);height:auto}
 nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--plata)}
 nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
 
@@ -96,7 +100,7 @@ footer{background:#000;color:var(--acero);text-align:center;padding:28px;font-si
 
 <header>
   <div class="wrap">
-    <a class="marca" href="index.php">Metropolitan New Lift</a>
+    <a class="marca" href="index.php"><img src="img/logo.png" width="900" height="196" alt="Metropolitan New Lift SA - Tecnología en Ascensores"></a>
     <nav>
       <a href="#empresa">Empresa</a>
       <a href="datos.php">Datos útiles</a>
